@@ -1,5 +1,7 @@
 import flet as ft
+from database import create_tables
 def main(page: ft.Page):
+    create_tables()
     # تنظیمات اصلی صفحه
     page.title = "مدیریت سالن زیبایی"
     page.bgcolor = "#F5F1EA"
@@ -136,7 +138,7 @@ def main(page: ft.Page):
     horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
     scroll=ft.ScrollMode.AUTO
 )
-    # تغییر صفحات با کلیک روی منو
+    # تغییر صفحات با کلیک
     def change_page(page_name):
         dashboard_content.controls.clear()
         if page_name == "داشبورد":
@@ -205,7 +207,6 @@ def main(page: ft.Page):
         width=230,
         border_radius=20
     )
-    # نمایش نهایی برنامه
     page.add(
         ft.Row(
             controls=[
